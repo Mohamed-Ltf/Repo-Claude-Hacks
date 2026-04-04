@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Quote Generator</title>
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --text-color: #2d3436;
+            --accent-color: #6c5ce7;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--primary-gradient);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: var(--card-bg);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .container:hover {
+            transform: translateY(-5px);
+        }
+
+        .quote-box {
+            margin-bottom: 2rem;
+            min-height: 150px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        #text {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-color);
+            line-height: 1.4;
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        #text::before {
+            content: '"';
+            font-size: 2rem;
+            color: var(--accent-color);
+        }
+
+        #text::after {
+            content: '"';
+            font-size: 2rem;
+            color: var(--accent-color);
+        }
+
+        #author {
+            font-size: 1.1rem;
+            color: #636e72;
+            text-align: right;
+            font-weight: 500;
+            display: block;
+            font-style: normal;
+        }
+
+        #author::before {
+            content: "- ";
+        }
+
+        .actions {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        button {
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(108, 92, 231, 0.3);
+        }
+
+        button:hover {
+            background: #5b4bc4;
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(108, 92, 231, 0.4);
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 2rem;
+            }
+            #text {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="quote-box" aria-live="polite">
+            <blockquote id="text">Loading quote...</blockquote>
+            <cite id="author"></cite>
+        </div>
+        <div class="actions">
+            <button id="new-quote">New Quote</button>
+        </div>
+    </div>
+
+    <script>
+        const quotes = [
+            { text: "The only way to do great work is to love what you do.", author: "Steve Jobs" },
+            { text: "Innovation distinguishes between a leader and a follower.", author: "Steve Jobs" },
+            { text: "Your time is limited, so don't waste it living someone else's life.", author: "Steve Jobs" },
+            { text: "Stay hungry, stay foolish.", author: "Steve Jobs" },
+            { text: "The future belongs to those who believe in the beauty of their dreams.", author: "Eleanor Roosevelt" },
+            { text: "It does not matter how slowly you go as long as you do not stop.", author: "Confucius" },
+            { text: "Everything you've ever wanted is on the other side of fear.", author: "George Addair" },
+            { text: "Success is not final, failure is not fatal: it is the courage to continue that counts.", author: "Winston Churchill" },
+            { text: "Hardships often prepare ordinary people for an extraordinary destiny.", author: "C.S. Lewis" },
+            { text: "Believe you can and you're halfway there.", author: "Theodore Roosevelt" },
+            { text: "The best way to predict the future is to invent it.", author: "Alan Kay" },
+            { text: "Life is what happens when you're busy making other plans.", author: "John Lennon" }
+        ];
+
+        const textElement = document.getElementById('text');
+        const authorElement = document.getElementById('author');
+        const newQuoteBtn = document.getElementById('new-quote');
+
+        let lastIndex = -1;
+
+        function getRandomQuote() {
+            let randomIndex;
+            do {
+                randomIndex = Math.floor(Math.random() * quotes.length);
+            } while (randomIndex === lastIndex);
+            
+            lastIndex = randomIndex;
+            const quote = quotes[randomIndex];
+            
+            // Add a simple fade effect
+            textElement.style.opacity = 0;
+            authorElement.style.opacity = 0;
+            
+            setTimeout(() => {
+                textElement.textContent = quote.text;
+                authorElement.textContent = quote.author;
+                textElement.style.opacity = 1;
+                authorElement.style.opacity = 1;
+            }, 200);
+        }
+
+        // Initial quote
+        getRandomQuote();
+
+        newQuoteBtn.addEventListener('click', getRandomQuote);
+
+        // Add transition for opacity
+        textElement.style.transition = 'opacity 0.3s ease';
+        authorElement.style.transition = 'opacity 0.3s ease';
+    </script>
+</body>
+</html>
