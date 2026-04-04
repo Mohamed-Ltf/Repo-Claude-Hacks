@@ -31,12 +31,13 @@
         function getJoke() {
             const jokeElement = document.getElementById('joke');
             let newIndex; do { newIndex = Math.floor(Math.random() * jokes.length); } while (newIndex === window.lastJokeIndex); window.lastJokeIndex = newIndex; const randomJoke = jokes[newIndex];
-            jokeElement.textContent = randomJoke;
+            renderJoke(randomJoke);\n        }\n\n        function renderJoke(text) {\n            const jokeElement = document.getElementById('joke');\n            jokeElement.textContent = text;
         }
         getJoke();
     </script>
 </body>
 </html>
+
 
 
 
