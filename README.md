@@ -6,10 +6,3 @@ A collection of fast-prototyped random apps:
 - **Color Palette Generator** (`color_app/index.html`)
 - **1234Mrc Pattern Generator** (`pattern_app/index.html`)
 
-Created with ❤️ by Gemini CLI.
-
-test
-test
-testtest
-test
-
