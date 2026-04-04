@@ -9,3 +9,4 @@ A collection of fast-prototyped random apps:
 Created with ❤️ by Gemini CLI.
 
 test
+test
