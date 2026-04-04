@@ -30,10 +30,11 @@
         ];
         function getJoke() {
             const jokeElement = document.getElementById('joke');
-            const randomJoke = jokes[Math.floor(Math.random() * jokes.length)];
+            let newIndex; do { newIndex = Math.floor(Math.random() * jokes.length); } while (newIndex === window.lastJokeIndex); window.lastJokeIndex = newIndex; const randomJoke = jokes[newIndex];
             jokeElement.textContent = randomJoke;
         }
         getJoke();
     </script>
 </body>
 </html>
+
