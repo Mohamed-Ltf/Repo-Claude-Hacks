@@ -7,3 +7,4 @@ A collection of fast-prototyped random apps:
 - **1234Mrc Pattern Generator** (`pattern_app/index.html`)
 - **1234Mrc Pattern Generator -  Test, test**
 - **1234Mrc Pattern Generator -  Test, test, test123**
+- **1234Mrc Pattern Generator -  Test, test, test123, test1234**
